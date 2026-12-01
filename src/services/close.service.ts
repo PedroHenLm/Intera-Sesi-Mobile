@@ -9,6 +9,6 @@ export const closeService = {
         const req = await CloseRepository.doClose(input)
         if (!req) throw new UnauthorizedError(`Req with id = ${input.id_req} not found`)
         
-        return CloseRepository.doClose(input)
+        return;
     },
 }

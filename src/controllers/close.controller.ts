@@ -2,11 +2,16 @@ import type { Request, Response } from 'express';
 import type { UploadedFile } from 'express-fileupload';
 import { closeService } from '../services/close.service.js';
 import { BadRequestError } from '../utils/http-error.js';
+import { taskController } from './task.controller.js';
+import { taskService } from '../services/task.service.js';
 
 export const closeController = {
+    
+
     async close(req: Request, res: Response): Promise<void> {
         const { observation, id_req, id_user, date } = req.body;
 
+        console.log({id_req})
         let img: Buffer | undefined;
         const file = req.files?.img;
         if (file) {
@@ -21,6 +26,9 @@ export const closeController = {
             ...(observation !== undefined ? { observation } : {}),
             ...(img !== undefined ? { img } : {}),
         });
-        res.status(201).json({ data: closed });
+        
+        await taskService.close(id_req)
+        
+        res.status(201).json({ data: closed,message: closed });
     }
 };

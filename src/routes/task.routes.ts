@@ -16,3 +16,5 @@ taskRouter.post('/newTask/:id', validate(createTaskSchema, 'body'), taskControll
 taskRouter.patch('/updateTask/:id', validate(updateTaskSchema, 'body'), taskController.update);
 
 taskRouter.delete('/deleteTask/:id', taskController.delete);
+
+taskRouter.patch('/close/:id', taskController.close)

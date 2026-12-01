@@ -37,4 +37,10 @@ export const taskController = {
     const updatedTask = await taskService.update(id, req.body);
     res.status(200).json({ data: updatedTask });
   },
+
+  async close(req: Request, res: Response): Promise<void>{
+    const{id} = req.params as {id : string}
+    const closedTask = await taskService.close(id)
+    res.status(200).json({data: closedTask})
+  }
 };

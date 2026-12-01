@@ -33,4 +33,10 @@ export const taskService = {
     const deleted = taskRepository.delete(id);
     if (!deleted) throw new NotFoundError(`Task with id "${id}" not found`);
   },
+
+  async close(id: string){
+    const closed = await taskRepository.close(id)
+    if(!closed) throw new NotFoundError(`Task with id "${id}" not found`)
+    return closed
+  }
 };
